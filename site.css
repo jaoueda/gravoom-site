@@ -629,3 +629,13 @@ section.slim{padding-block:8px 56px}
 .vr-photos ol{margin:8px 0;padding-left:20px;display:grid;gap:4px}
 .vr-photos p{color:var(--ink-2);font-size:14.5px}
 .jf.done{text-align:center;justify-items:center}
+/* Partner agreement form */
+.jf .pa-h{font-size:20px;margin-top:8px;padding-top:18px;border-top:1px solid var(--line)}
+.jf .pa-h:first-child{margin-top:0;padding-top:0;border-top:0}
+.jf .pa-note{color:var(--ink-2);font-size:14.5px;margin-top:-10px}
+.pa-rules{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:var(--ink-2);font-size:15.5px}
+.pa-rules li{padding-left:16px;border-left:3px solid var(--moss-soft)}
+.pa-rules b{color:var(--ink)}
+.pa-check{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:15.5px;cursor:pointer}
+.pa-check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--moss)}
+.jf .pa-bill{margin-top:0}
