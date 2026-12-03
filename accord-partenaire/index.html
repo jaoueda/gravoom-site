@@ -65,6 +65,14 @@
         </div>
         <div class="f"><label class="lab" for="pa-p3">Remise en état d’une tombe très sale <span class="opt">(à partir de, en €, facultatif)</span></label><input type="text" id="pa-p3" inputmode="decimal"></div>
         <div class="f"><label class="lab" for="pa-dep">Frais de déplacement en plus <span class="opt">(laissez vide s’il n’y en a pas)</span></label><input type="text" id="pa-dep" placeholder="Aucun"></div>
+        <fieldset>
+          <legend>Vos prix sont&nbsp;:</legend>
+          <div class="pills">
+              <label class="pill"><input type="radio" name="tva" value="TVA non applicable (micro-entreprise)" checked><span>Sans TVA (micro-entreprise)</span></label>
+              <label class="pill"><input type="radio" name="tva" value="TTC, TVA comprise"><span>TTC, TVA comprise</span></label>
+          </div>
+        </fieldset>
+        <p class="pa-note pa-bill">Vos factures sont à adresser à&nbsp;: Advaltis Limited (Gravoom), 124-128 City Road, Londres EC1V 2NX, Royaume-Uni, et à envoyer à info@gravoom.com.</p>
 
         <h2 class="pa-h">3. Votre disponibilité</h2>
         <div class="row2">
@@ -78,13 +86,16 @@
 
         <h2 class="pa-h">4. Notre façon de travailler</h2>
         <ul class="pa-rules">
-          <li><b>Les visites.</b> Gravoom vous confie chaque visite par écrit, avec une référence et l’emplacement de la tombe. Vous êtes libre d’accepter ou de refuser.</li>
-          <li><b>Le nettoyage.</b> À l’eau claire et à la brosse douce, sans produit agressif ni nettoyeur haute pression.</li>
-          <li><b>Les photos.</b> Vous envoyez les photos avant et après, prises du même endroit, le jour de la visite.</li>
-          <li><b>Le paiement.</b> Gravoom vous paie à vos tarifs ci-dessus, par virement, dans les 7 jours qui suivent la réception des photos et de votre facture.</li>
-          <li><b>Les familles.</b> Les familles confiées par Gravoom restent suivies par Gravoom&nbsp;: vous ne les démarchez pas et vous ne laissez pas de carte sur la tombe. Vos propres clients restent les vôtres, et Gravoom ne les démarche pas.</li>
+          <li><b>Les visites.</b> Gravoom vous confie chaque visite par écrit, avec une référence et l’emplacement de la tombe. Vous êtes libre d’accepter ou de refuser. En cas d’empêchement, vous prévenez au moins 48 heures avant.</li>
+          <li><b>Le nettoyage.</b> À l’eau claire et à la brosse douce, sans produit agressif ni nettoyeur haute pression, dans le respect du règlement du cimetière.</li>
+          <li><b>Les fleurs.</b> Votre prix «&nbsp;avec fleurs&nbsp;» comprend les fleurs. Leur type est précisé à chaque visite.</li>
+          <li><b>Les photos.</b> Vous envoyez les photos avant et après, prises du même endroit, le jour de la visite. Vous autorisez Gravoom à les transmettre à la famille et à les montrer sur gravoom.com, noms masqués.</li>
+          <li><b>Le paiement.</b> Gravoom vous paie à vos tarifs ci-dessus, par virement, dans les 7 jours qui suivent la réception des photos et de votre facture. Vos tarifs restent valables tant que vous ne les modifiez pas par écrit, 30 jours à l’avance.</li>
+          <li><b>Les familles.</b> Les familles confiées par Gravoom restent suivies par Gravoom&nbsp;: vous ne les démarchez pas et vous ne laissez pas de carte sur la tombe, pendant notre partenariat et les 24 mois qui suivent la dernière visite. Vos propres clients restent les vôtres, et Gravoom ne les démarche pas.</li>
+          <li><b>Les informations.</b> Les noms et les emplacements de tombes que nous vous transmettons servent uniquement à réaliser la visite. Vous ne les conservez pas et vous ne les communiquez à personne.</li>
           <li><b>La garantie.</b> Si une famille n’est pas satisfaite du nettoyage, vous repassez sans frais.</li>
-          <li><b>La liberté.</b> Pas d’exclusivité et pas de volume garanti. Chacun peut arrêter quand il le souhaite, en terminant les visites déjà confirmées.</li>
+          <li><b>La responsabilité.</b> Vous êtes responsable de votre travail. Un dégât causé à une tombe est couvert par votre assurance professionnelle, dont vous nous envoyez l’attestation.</li>
+          <li><b>La liberté.</b> Vous restez un professionnel indépendant. Pas d’exclusivité et pas de volume garanti. Chacun peut arrêter quand il le souhaite, en terminant les visites déjà confirmées.</li>
         </ul>
         <div class="f" data-f="ok">
           <label class="pa-check"><input type="checkbox" id="pa-ok" required><span>J’ai lu ces règles et je suis d’accord pour travailler avec Gravoom dans ces conditions.</span></label>
@@ -105,7 +116,7 @@
       <div class="jf done" id="pa-done" hidden tabindex="-1">
         <span class="big-tick" aria-hidden="true">✓</span>
         <h2 id="pa-done-h">Accord envoyé</h2>
-        <p id="pa-done-p">Merci. Nous vous confirmons le partenariat par e-mail et nous vous envoyons votre première visite très vite.</p>
+        <p id="pa-done-p">Merci. Il reste une chose à faire&nbsp;: envoyez votre attestation d’assurance professionnelle à info@gravoom.com.</p>
         <button class="btn btn-ghost" type="button" id="pa-again">Modifier mes réponses</button>
       </div>
     </div>
@@ -165,25 +176,30 @@
       '• Nettoyage avec fleurs : ' + p2 + ' €',
       '• Remise en état : ' + (euro(v('pa-p3')) ? 'à partir de ' + euro(v('pa-p3')) + ' €' : 'non précisé'),
       '• Frais de déplacement en plus : ' + (v('pa-dep') || 'aucun'),
+      '• TVA : ' + pick('tva'),
+      '• Factures à adresser à : Advaltis Limited (Gravoom), 124-128 City Road, Londres EC1V 2NX, Royaume-Uni',
       '',
       'DISPONIBILITÉ',
       '• Visites par mois : ' + $('pa-cap').value,
       '• Délai habituel : ' + $('pa-delai').value,
       '',
       'RÈGLES ACCEPTÉES le ' + today,
-      '1. Visites confiées par écrit, libres d’être acceptées ou refusées.',
-      '2. Nettoyage à l’eau claire et à la brosse douce, sans produit agressif ni haute pression.',
-      '3. Photos avant et après, du même endroit, le jour de la visite.',
-      '4. Paiement aux tarifs ci-dessus, par virement, sous 7 jours après photos et facture.',
-      '5. Les familles confiées par Gravoom restent suivies par Gravoom ; les clients du partenaire restent les siens.',
-      '6. Nouveau passage sans frais si une famille n’est pas satisfaite.',
-      '7. Pas d’exclusivité, pas de volume garanti, arrêt possible à tout moment en terminant les visites confirmées.'
+      '1. Visites confiées par écrit, libres d’être acceptées ou refusées ; empêchement signalé 48 heures avant.',
+      '2. Nettoyage à l’eau claire et à la brosse douce, sans produit agressif ni haute pression, dans le respect du règlement du cimetière.',
+      '3. Le prix « avec fleurs » comprend les fleurs.',
+      '4. Photos avant et après, du même endroit, le jour de la visite ; Gravoom peut les transmettre à la famille et les montrer sur gravoom.com, noms masqués.',
+      '5. Paiement aux tarifs ci-dessus, par virement, sous 7 jours après photos et facture ; tarifs modifiables par écrit avec 30 jours de préavis.',
+      '6. Les familles confiées par Gravoom restent suivies par Gravoom, sans démarchage pendant le partenariat et 24 mois après la dernière visite ; les clients du partenaire restent les siens.',
+      '7. Les noms et emplacements transmis servent uniquement à la visite, sans conservation ni communication.',
+      '8. Nouveau passage sans frais si une famille n’est pas satisfaite.',
+      '9. Le partenaire est responsable de son travail ; son assurance professionnelle couvre les dégâts, attestation à fournir.',
+      '10. Partenaire indépendant, sans exclusivité ni volume garanti ; arrêt possible à tout moment en terminant les visites confirmées.'
     ];
     var text = lines.join('\n'), subject = 'Accord de partenariat : ' + v('pa-societe');
     err.textContent = '';
     function finish(sent){
       $('pa-done-h').textContent = sent ? 'Accord envoyé' : 'Votre accord est prêt';
-      $('pa-done-p').textContent = sent ? 'Merci. Nous vous confirmons le partenariat par e-mail et nous vous envoyons votre première visite très vite.' : 'Appuyez sur « Envoyer » dans WhatsApp ou dans votre messagerie. Nous vous confirmons le partenariat par e-mail.';
+      $('pa-done-p').textContent = sent ? 'Merci. Il reste une chose à faire : envoyez votre attestation d’assurance professionnelle à info@gravoom.com. Nous vous confirmons ensuite le partenariat par e-mail.' : 'Appuyez sur « Envoyer » dans WhatsApp ou dans votre messagerie, puis envoyez votre attestation d’assurance professionnelle à info@gravoom.com.';
       form.hidden = true; done.hidden = false; done.focus();
     }
     if (via === 'form'){
